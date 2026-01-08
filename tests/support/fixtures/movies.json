@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "entity": "movies",
+    "screen": "cadastrar_novo_filme",
+    "version": "1_2_zombies_snake_case",
+    "schema": {
+      "required_fields": {
+        "title": "string",
+        "overview": "string",
+        "featured": "boolean",
+        "release_year": "integer",
+        "company": "string",
+        "cover": "string"
+      },
+      "optional_fields": {
+        "poster_path": "string"
+      }
+    },
+    "notes": {
+      "company": "deve bater com o texto do dropdown (ex.: netflix, universal_pictures, paramount_pictures, sony_pictures, columbia_pictures, fox_entertainment, etc.)",
+      "overview": "sinopse (limite 255 no banco, ajuste seu texto se necessário)",
+      "cover": "nome do arquivo salvo (ou o valor esperado no banco)",
+      "poster_path": "caminho local para upload via playwright (set_input_files)"
+    }
+  },
+
+  "companies": {
+    "netflix": { "label": "Netflix" },
+    "universal_pictures": { "label": "Universal Pictures" },
+    "paramount_pictures": { "label": "Paramount Pictures" },
+    "sony_pictures": { "label": "Sony Pictures" },
+    "columbia_pictures": { "label": "Columbia Pictures" },
+    "fox_entertainment": { "label": "Fox Entertainment" },
+    "walt_disney_studios": { "label": "Walt Disney Studios" },
+    "warner_bros_pictures": { "label": "Warner Bros. Pictures" },
+    "lionsgate_films": { "label": "Lionsgate Films" },
+    "amazon_studios": { "label": "Amazon Studios" }
+  },
+
+  "valid_data": {
+    "zmb_valid_001": {
+      "title": "Madrugada dos Mortos",
+      "overview": "Sobreviventes se refugiam em um shopping durante um surto zumbi.",
+      "featured": true,
+      "release_year": 2004,
+      "company": "Universal Pictures",
+      "cover": "zombie_dawn_2004.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_dawn_2004.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_valid_002": {
+      "title": "Extermínio",
+      "overview": "Um vírus transforma pessoas em criaturas violentas e o caos se espalha.",
+      "featured": false,
+      "release_year": 2002,
+      "company": "Fox Entertainment",
+      "cover": "zombie_28_days_later.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_28_days_later.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_valid_003": {
+      "title": "Guerra Mundial Z",
+      "overview": "Uma pandemia global desencadeia uma corrida para conter hordas de zumbis.",
+      "featured": true,
+      "release_year": 2013,
+      "company": "Paramount Pictures",
+      "cover": "zombie_world_war_z.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_world_war_z.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_valid_004": {
+      "title": "Zumbilândia",
+      "overview": "Quatro sobreviventes atravessam o país em meio a um apocalipse zumbi.",
+      "featured": false,
+      "release_year": 2009,
+      "company": "Columbia Pictures",
+      "cover": "zombie_zombieland.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_zombieland.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_valid_005": {
+      "title": "Invasão Zumbi",
+      "overview": "Passageiros presos em um trem enfrentam um surto zumbi em alta velocidade.",
+      "featured": true,
+      "release_year": 2016,
+      "company": "Netflix",
+      "cover": "zombie_train_to_busan.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_train_to_busan.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_valid_006": {
+      "title": "Resident Evil: O Hóspede Maldito",
+      "overview": "Um incidente em laboratório libera uma ameaça que reanima os mortos.",
+      "featured": false,
+      "release_year": 2002,
+      "company": "Sony Pictures",
+      "cover": "zombie_resident_evil_2002.jpg",
+      "poster_path": "tests/fixtures/posters/zombie_resident_evil_2002.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    }
+  },
+
+  "invalid_data": {
+    "zmb_invalid_001": {
+      "title": "",
+      "overview": "Surto zumbi, mas sem título preenchido.",
+      "featured": false,
+      "release_year": 2010,
+      "company": "Universal Pictures",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "title": "campo_obrigatorio"
+        }
+      }
+    },
+    "zmb_invalid_002": {
+      "title": "Filme de zumbi sem overview",
+      "overview": "",
+      "featured": false,
+      "release_year": 2010,
+      "company": "Netflix",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "overview": "campo_obrigatorio"
+        }
+      }
+    },
+    "zmb_invalid_003": {
+      "title": "Filme de zumbi sem company",
+      "overview": "A cidade entra em colapso após um surto zumbi.",
+      "featured": false,
+      "release_year": 2010,
+      "company": "",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "company": "campo_obrigatorio"
+        }
+      }
+    },
+    "zmb_invalid_004": {
+      "title": "Filme de zumbi sem ano",
+      "overview": "Sobreviventes tentam escapar de uma zona de quarentena.",
+      "featured": false,
+      "release_year": null,
+      "company": "Paramount Pictures",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "release_year": "campo_obrigatorio"
+        }
+      }
+    },
+    "zmb_invalid_005": {
+      "title": "Cover ausente (zumbi)",
+      "overview": "Ninguém sabe a origem do surto.",
+      "featured": false,
+      "release_year": 2020,
+      "company": "Sony Pictures",
+      "cover": "",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "cover": "campo_obrigatorio"
+        }
+      }
+    },
+    "zmb_invalid_006": {
+      "title": "Company inválida (fora do dropdown)",
+      "overview": "Teste com company que não existe na lista.",
+      "featured": false,
+      "release_year": 2020,
+      "company": "Empresa Inexistente",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": false,
+        "field_errors": {
+          "company": "valor_invalido"
+        }
+      }
+    }
+  },
+
+  "edge_cases": {
+    "zmb_edge_001": {
+      "title": "   Apocalipse Zumbi   ",
+      "overview": "Teste com espaços extras no título.",
+      "featured": false,
+      "release_year": 2019,
+      "company": "Universal Pictures",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    },
+    "zmb_edge_002": {
+      "title": "Zumbi & Cia: Edição Especial!!!",
+      "overview": "Teste de caracteres especiais no título.",
+      "featured": false,
+      "release_year": 2022,
+      "company": "Netflix",
+      "cover": "any.jpg",
+      "poster_path": "tests/fixtures/posters/any.jpg",
+      "expected": {
+        "success": true,
+        "toast_contains": "cadastrado"
+      }
+    }
+  }
+}
